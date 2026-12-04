@@ -29,6 +29,7 @@ with `claude-`, `anthropic-`, `anthropics-` or `cc-plugin-`, so pick another.
 Then change `my-theme` to your id in every one of these places:
 
 - [ ] `.claude-plugin/plugin.json`: `name`. Also set `description` and `author`.
+- [ ] `hooks/register.tsx`: the two comment lines at the top that name `/my-theme`.
 - [ ] `hooks/register.tsx`: `const ID = 'my-theme'` and `const TITLE = 'My Theme'`.
 - [ ] `hooks/register.tsx`: the matcher `on('command.run', { command: 'my-theme' }, ...)`. This one has to be the id
       written out as a plain string. The engine reads it from the source before anything runs, so the `ID`
@@ -91,11 +92,14 @@ On Windows Chrome is usually `"C:\Program Files\Google\Chrome\Application\chrome
 
 ## 5. Check it
 
+Run these from the folder that holds your theme folder, not from inside it, with your folder's name in place of
+`your-theme`:
+
 ```bash
-claude plugin validate .
+claude plugin validate ./your-theme
 ```
 
-Then run Backdrop's own check, the one CI runs on your theme:
+Then run Backdrop's own check, the one CI runs on your theme. Clone the registry next to your theme, not inside it:
 
 ```bash
 git clone https://github.com/Basaltlabs-app/backdrop.git backdrop-registry
@@ -111,7 +115,8 @@ your folder, and the check skips both only while git ignores them.
 
 ## 6. Publish
 
-1. Push this repo to GitHub as a public repo.
+1. Push your changes to GitHub. The repo must be public. If you made it with Use this template, it is already on
+   GitHub: commit and push to it.
 2. Copy the full commit id you want published: `git rev-parse HEAD`.
 3. Open a pull request on [Basaltlabs-app/backdrop](https://github.com/Basaltlabs-app/backdrop) that adds one file,
    `themes/<your GitHub login>/<your-theme>.json`:
@@ -143,6 +148,8 @@ Lit windows sliding past a dark valley, in ordered dither. A theme for Claude De
 /plugin marketplace add Basaltlabs-app/backdrop
 /plugin install night-train@backdrop
 ```
+
+On Claude Code 2.1.275 or later, one line does both: `/plugin install night-train --marketplace Basaltlabs-app/backdrop`.
 
 Installing changes nothing. Run `/night-train` to turn it on and `/night-train off` to clear it. It shows behind the
 session window in Claude Desktop, in a session where you have sent a message. The terminal draws no backdrop.
