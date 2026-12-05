@@ -5,7 +5,7 @@ Claude Desktop. It holds one small sample scene, a soft glow and slow mist in or
 turns it on and off with its own command. It already passes `claude plugin validate` and Backdrop's checks.
 
 The full guide, with the rules and how review works, is
-[Creating a theme](https://github.com/Basaltlabs-app/backdrop/blob/main/docs/creating-a-theme.md).
+[Creating a theme](https://github.com/getmote/backdrop/blob/main/docs/creating-a-theme.md).
 
 ![The sample scene](preview.png)
 
@@ -102,7 +102,7 @@ claude plugin validate ./your-theme
 Then run Backdrop's own check, the one CI runs on your theme. Clone the registry next to your theme, not inside it:
 
 ```bash
-git clone https://github.com/Basaltlabs-app/backdrop.git backdrop-registry
+git clone https://github.com/getmote/backdrop.git backdrop-registry
 ```
 
 ```bash
@@ -118,7 +118,7 @@ your folder, and the check skips both only while git ignores them.
 1. Push your changes to GitHub. The repo must be public. If you made it with Use this template, it is already on
    GitHub: commit and push to it.
 2. Copy the full commit id you want published: `git rev-parse HEAD`.
-3. Open a pull request on [Basaltlabs-app/backdrop](https://github.com/Basaltlabs-app/backdrop) that adds one file,
+3. Open a pull request on [getmote/backdrop](https://github.com/getmote/backdrop) that adds one file,
    `themes/<your GitHub login>/<your-theme>.json`:
 
 ```json
@@ -145,11 +145,11 @@ Lit windows sliding past a dark valley, in ordered dither. A theme for Claude De
 ## Install
 
 ```
-/plugin marketplace add Basaltlabs-app/backdrop
+/plugin marketplace add getmote/backdrop
 /plugin install night-train@backdrop
 ```
 
-On Claude Code 2.1.275 or later, one line does both: `/plugin install night-train --marketplace Basaltlabs-app/backdrop`.
+On Claude Code 2.1.275 or later, one line does both: `/plugin install night-train --marketplace getmote/backdrop`.
 
 Installing changes nothing. Run `/night-train` to turn it on and `/night-train off` to clear it. It shows behind the
 session window in Claude Desktop, in a session where you have sent a message. The terminal draws no backdrop.
