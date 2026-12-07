@@ -2,6 +2,8 @@
   "name": "my-theme",
   "version": "0.1.0",
   "description": "A soft glow and slow mist in ordered dither. A Backdrop theme for Claude Desktop.",
-  "author": { "name": "Your Name" },
+  "author": {
+    "name": "Your Name"
+  },
   "license": "MIT"
 }

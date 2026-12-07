@@ -1,14 +1,5 @@
 // The picture. One SVG, animated by the CSS in its own <style>. It runs no script and loads nothing.
-//
-// How this sample works: a soft glow and a band of slow mist are painted in greys, an ordered dither tile (4x4
-// Bayer) is added on top, and the "dither" filter cuts the sum into five steps, each mapped to one palette colour.
-// Change the palette in the three tableValues lines (red, green, blue, darkest first). Motion moves in small steps
-// (`steps(...)`), so the picture stays crisp and the filters run a few times a second, not every frame.
-//
-// The scene is one plain string with no ${...} in it, so you can paste everything between the backticks into
-// Backdrop's live view (backdrop.dev, Studio, then the SVG scene tab under the live view) and see it redraw as you type.
-//
-// Rules of thumb: keep it under 131,072 characters, keep the subject away from the middle (chat text) and the
+// Made on backdrop.dev. Keep it under 131,072 characters, keep the subject away from the middle (chat text) and the
 // bottom (the message box), and honour prefers-reduced-motion.
 
 export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">

@@ -1,17 +1,15 @@
-// A Backdrop theme for Claude Desktop. Installing changes nothing: run /my-theme to turn the backdrop on and
+// My Theme, a Backdrop theme for Claude Desktop. Installing changes nothing: run /my-theme to turn the backdrop on and
 // /my-theme off to clear it. The choice is kept, so the next session starts the way you left it.
 //
 // This module only draws. It registers one command, keeps one value (on or off) in its own store, sets the
 // backdrop, and draws the scene from scene.ts when Claude Desktop asks for it.
-//
-// Making it yours: change ID, TITLE and the command.run matcher below, and the name in .claude-plugin/plugin.json,
-// to your theme id. See README.md.
 import type { Register } from 'claude-code'
 
 import { SCENE } from './scene'
 
 const ID = 'my-theme'
-const TITLE = 'My Theme'
+const TITLE = "My Theme"
+const ALT = "A soft glow and slow mist, in dither"
 // The backdrop is named, not carried: the engine keeps the name (as `scene` on newer engines, `id` on older ones)
 // and asks this module to draw it through ui.render. Both names are given. glass is the frosted veil over the
 // scene, under the chat: blur in pixels, a tint colour and its opacity from 0 to 1.
@@ -54,6 +52,6 @@ export const register: Register = on => {
     const name = typeof props.scene === 'string' ? props.scene : props.id
     if (e.surface !== 'desktop' || props.plugin !== ID || name !== ID) return next(e)
     const { Svg } = $.ui.resolve(e)
-    return <Svg source={SCENE} alt="A soft glow and slow mist, in dither" />
+    return <Svg source={SCENE} alt={ALT} />
   })
 }

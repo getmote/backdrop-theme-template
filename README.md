@@ -22,6 +22,11 @@ The full guide, with the rules and how review works, is
 
 ## 1. Make it yours
 
+Community themes use this template's code as it is. CI rebuilds your theme from the template with your values and
+fails on any other difference, so change only these values: the id, the title, the `ALT` text, the description,
+author and version in `plugin.json`, the three glass numbers, and the scene. Everything else stays byte for byte.
+The quickest way is Export as theme in [Backdrop Studio](https://backdrop.dev), which fills them in for you.
+
 Pick a theme id: 2 to 40 lowercase letters, digits or dashes, such as `night-train`. It is the plugin's name, the
 command people type, and the name of your entry in the Backdrop registry. Claude Code refuses names that start
 with `claude-`, `anthropic-`, `anthropics-` or `cc-plugin-`, so pick another.
@@ -30,11 +35,11 @@ Then change `my-theme` to your id in every one of these places:
 
 - [ ] `.claude-plugin/plugin.json`: `name`. Also set `description` and `author`.
 - [ ] `hooks/register.tsx`: the two comment lines at the top that name `/my-theme`.
-- [ ] `hooks/register.tsx`: `const ID = 'my-theme'` and `const TITLE = 'My Theme'`.
+- [ ] `hooks/register.tsx`: `const ID = 'my-theme'` and `const TITLE = "My Theme"`.
 - [ ] `hooks/register.tsx`: the matcher `on('command.run', { command: 'my-theme' }, ...)`. This one has to be the id
       written out as a plain string. The engine reads it from the source before anything runs, so the `ID`
       constant does not work there.
-- [ ] `hooks/register.tsx`: the `alt` text on `<Svg>`, which describes your scene.
+- [ ] `hooks/register.tsx`: `const ALT`, which describes your scene.
 - [ ] `LICENSE`: your name.
 - [ ] This README: replace it with a few lines about your theme and how to install it (an example is at the end).
 
